@@ -64,7 +64,7 @@ const products = [
 const result = await pool.query("SELECT count(*)::int AS count FROM products");
 const count = result.rows[0].count;
 
-// check if they are already added to db, if not - add / Avoid duplicates when the seed runs twice
+// Avoid duplicates when the seed runs twice
 if (count > 0) {
   console.log("Products already exist, skipping");
 } else {

@@ -16,4 +16,5 @@ app.get("/health", (_req, res) => {
 app.use("/products", productsRouter);
 app.use("/orders", ordersRouter);
 
+// Must be last to catch errors from all routes
 app.use(errorHandler);

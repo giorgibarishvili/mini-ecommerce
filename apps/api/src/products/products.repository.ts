@@ -9,6 +9,7 @@ export type Product = {
   stock: number;
 };
 
+// Get all products for the catalog
 export async function findAllProducts() {
   const result = await pool.query<Product>(
     `SELECT id, name, description, image_url AS "imageUrl", price_cents AS "priceCents", stock
