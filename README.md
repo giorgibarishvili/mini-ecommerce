@@ -2,7 +2,6 @@
 
 A small full-stack shop where users can browse products, manage a cart and place orders.
 
-> Work in progress: the API is being built first, the shop interface comes next.
 
 ## Tech stack
 
