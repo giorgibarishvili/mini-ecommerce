@@ -1,4 +1,4 @@
-import type { PoolClient } from "pg";
+import type { PoolClient, Pool } from "pg";
 import { pool } from "../db/pool.js";
 
 export type OrderItem = {
@@ -92,4 +92,29 @@ export async function findOrderById(id: number) {
   );
 
   return { ...order, items: itemsResult.rows };
+}
+// Change status only if the order is still pending
+export async function updatePendingOrder(
+  db: Pool | PoolClient,
+  id: number,
+  status: "paid" | "cancelled",
+) {
+  const result = await db.query(
+    "UPDATE orders SET status = $1 WHERE id = $2 AND status = 'pending'",
+    [status, id],
+  );
+
+  return result.rowCount === 1;
+}
+
+// Put items back in stock
+export async function increaseStock(
+  client: PoolClient,
+  productId: number,
+  quantity: number,
+) {
+  await client.query("UPDATE products SET stock = stock + $1 WHERE id = $2", [
+    quantity,
+    productId,
+  ]);
 }

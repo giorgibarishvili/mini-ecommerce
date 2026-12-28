@@ -1,11 +1,25 @@
 import { Router } from "express";
 import { createOrderSchema, orderIdSchema } from "./orders.schema.js";
-import { createOrder } from "./orders.service.js";
-import { findOrderById } from "./orders.repository.js";
+import {
+  cancelOrder,
+  createOrder,
+  getOrder,
+  payOrder,
+} from "./orders.service.js";
 import { HttpError } from "../errors/http-error.js";
 
 export const ordersRouter = Router();
 
+// Read order id from the url
+function parseOrderId(value: string) {
+  const result = orderIdSchema.safeParse(value);
+
+  if (!result.success) {
+    throw new HttpError(400, "Invalid order id");
+  }
+
+  return result.data;
+}
 ordersRouter.post("/", async (req, res) => {
   const result = createOrderSchema.safeParse(req.body); // check the data without throwing an error
   if (!result.success) {
@@ -19,17 +33,16 @@ ordersRouter.post("/", async (req, res) => {
   }
 });
 ordersRouter.get("/:id", async (req, res) => {
-  const result = orderIdSchema.safeParse(req.params.id);
+  const order = await getOrder(parseOrderId(req.params.id));
+  res.json(order);
+});
 
-  if (!result.success) {
-    throw new HttpError(400, `Invalid order id`);
-  }
+ordersRouter.post("/:id/pay", async (req, res) => {
+  const order = await payOrder(parseOrderId(req.params.id));
+  res.json(order);
+});
 
-  const order = await findOrderById(result.data);
-
-  if (!order) {
-    throw new HttpError(404, `Order not found`);
-  }
-
+ordersRouter.post("/:id/cancel", async (req, res) => {
+  const order = await cancelOrder(parseOrderId(req.params.id));
   res.json(order);
 });
