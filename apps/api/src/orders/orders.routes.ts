@@ -1,5 +1,6 @@
 import { Router } from "express";
 import { createOrderSchema } from "./orders.schema.js";
+import { createOrder } from "./orders.service.js";
 
 export const ordersRouter = Router();
 
@@ -11,6 +12,7 @@ ordersRouter.post("/", async (req, res) => {
       .json({ message: "Invalid order", issues: result.error?.issues });
     return;
   } else {
-    res.status(201).json(result.data);
+    const order = await createOrder(result.data);
+    res.status(201).json(order);
   }
 });
