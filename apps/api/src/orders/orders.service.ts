@@ -7,6 +7,7 @@ import {
   type OrderItem,
 } from "./orders.repository.js";
 import type { CreateOrderInput } from "./orders.schema.js";
+import { HttpError } from "../errors/http-error.js";
 
 // Merge repeated products and sort by id to avoid deadlocks
 function mergeItems(items: CreateOrderInput["items"]) {
@@ -33,7 +34,8 @@ export async function createOrder(input: CreateOrderInput) {
       const product = await decreaseStock(client, productId, quantity);
 
       if (!product) {
-        throw new Error(
+        throw new HttpError(
+          409,
           `Product ${productId} is not available in this quantity`,
         );
       }
