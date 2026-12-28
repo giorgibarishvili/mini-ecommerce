@@ -10,5 +10,6 @@ export const createOrderSchema = z.object({
     )
     .min(1),
 });
-
+// Order id from the url must be a positive number
+export const orderIdSchema = z.coerce.number().pipe(z.int32().positive());
 export type CreateOrderInput = z.infer<typeof createOrderSchema>;

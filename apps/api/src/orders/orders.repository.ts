@@ -1,4 +1,5 @@
 import type { PoolClient } from "pg";
+import { pool } from "../db/pool.js";
 
 export type OrderItem = {
   productId: number;
@@ -11,6 +12,11 @@ type Totals = {
   subtotalCents: number;
   shippingCents: number;
   totalCents: number;
+};
+type Order = Totals & {
+  id: number;
+  status: string;
+  createdAt: Date;
 };
 
 // Take items from stock only if there is enough
@@ -59,4 +65,31 @@ export async function insertOrderItem(
       item.quantity,
     ],
   );
+}
+
+// Get one order with its items
+export async function findOrderById(id: number) {
+  const orderResult = await pool.query<Order>(
+    `SELECT id, status, subtotal_cents AS "subtotalCents", shipping_cents AS "shippingCents",
+            total_cents AS "totalCents", created_at AS "createdAt"
+     FROM orders
+     WHERE id = $1`,
+    [id],
+  );
+  const order = orderResult.rows[0];
+
+  if (!order) {
+    return undefined;
+  }
+
+  const itemsResult = await pool.query<OrderItem>(
+    `SELECT product_id AS "productId", product_name AS "productName",
+            unit_price_cents AS "unitPriceCents", quantity
+     FROM order_items
+     WHERE order_id = $1
+     ORDER BY id`,
+    [id],
+  );
+
+  return { ...order, items: itemsResult.rows };
 }
