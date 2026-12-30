@@ -12,6 +12,7 @@ function ProductCard({ product }: ProductCardProps) {
     (state) =>
       state.items.find((item) => item.productId === product.id)?.quantity ?? 0,
   );
+  // Do not add more than we have in stock
   const canAdd = inCart < product.stock;
   return (
     <>

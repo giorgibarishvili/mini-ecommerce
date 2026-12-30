@@ -14,10 +14,12 @@ export interface CartState {
   clearCart: () => void;
 }
 
+// Cart is saved in the browser, so it stays after refresh
 const useCartStore = create<CartState>()(
   persist(
     (set) => ({
       items: [],
+      // Add a new product or increase its quantity
       addItem: (productId) =>
         set((state) => {
           const exists = state.items.some(
