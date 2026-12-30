@@ -16,13 +16,13 @@ function ProductCard({ product }: ProductCardProps) {
   const canAdd = inCart < product.stock;
   return (
     <>
-      <li className="flex flex-col overflow-hidden rounded-lg border border-gray-200">
+      <li className="flex flex-col overflow-hidden rounded-lg border border-gray-200 bg-white">
         <img
           src={product.imageUrl}
           alt={product.name}
           className="h-48 w-full object-cover"
         />
-        <div className="flex flex-col gap-2 p-4">
+        <div className="flex flex-1 flex-col gap-2 p-4">
           <h2 className="font-semibold">{product.name}</h2>
           <p className="text-sm text-gray-600">{product.description}</p>
           <div className="mt-auto flex items-center justify-between">

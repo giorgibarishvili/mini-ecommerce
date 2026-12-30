@@ -5,17 +5,19 @@ function Header() {
   const itemCount = useCartStore((state) =>
     state.items.reduce((sum, item) => sum + item.quantity, 0),
   );
+
   return (
-    <header className="flex items-center gap-5 border-b px-6 py-4">
-      <div className="container flex items-center gap-5 mx-auto max-w-6xl px-6">
-        <Link to="/" className="bg-amber-200 text-red-600">
-          Home
+    <header className="border-b border-gray-200 bg-white">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+        <Link to="/" className="text-lg font-bold">
+          Mini E-commerce Shop
         </Link>
-        <Link to="/cart" className="bg-amber-200 text-red-600">
+        <Link to="/cart" className="font-medium hover:underline">
           Cart ({itemCount})
         </Link>
-      </div>
+      </nav>
     </header>
   );
 }
+
 export default Header;

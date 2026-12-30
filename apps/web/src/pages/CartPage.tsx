@@ -3,7 +3,6 @@ import CartRow from "../components/CartRow";
 import useProducts from "../hooks/useProducts";
 import useCartStore from "../store/cartStore";
 import calculateTotals from "../utils/calculateTotals";
-import formatPrice from "../utils/formatPrice";
 import usePlaceOrder from "../hooks/usePlaceOrder";
 import Totals from "../components/Totals";
 

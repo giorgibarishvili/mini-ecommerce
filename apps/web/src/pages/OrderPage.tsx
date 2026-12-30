@@ -11,6 +11,12 @@ function OrderPage() {
   const pay = useOrderAction(id, payOrder);
   const cancel = useOrderAction(id, cancelOrder);
 
+  const statusStyles = {
+    pending: "bg-amber-100 text-amber-800",
+    paid: "bg-green-100 text-green-800",
+    cancelled: "bg-gray-200 text-gray-700",
+  };
+
   if (isPending) return <p>Loading order...</p>;
   if (error) return <p>Could not load order: {error.message}</p>;
 
@@ -21,7 +27,12 @@ function OrderPage() {
     <>
       <h1 className="text-2xl font-bold">Order #{order.id}</h1>
       <p className="mt-2">
-        Status: <span className="font-semibold capitalize">{order.status}</span>
+        Status:{" "}
+        <span
+          className={`rounded-full px-3 py-1 text-sm font-semibold capitalize ${statusStyles[order.status]}`}
+        >
+          {order.status}
+        </span>
       </p>
       <ul className="mt-4">
         {order.items.map((item) => (

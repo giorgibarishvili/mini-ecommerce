@@ -1,14 +1,15 @@
 import { Outlet } from "react-router";
-import  Header  from "./Header";
+import Header from "./Header";
 
 function Layout() {
   return (
-    <>
+    <div className="min-h-screen bg-gray-50 text-gray-900">
       <Header />
       <main className="mx-auto max-w-6xl p-6">
         <Outlet />
       </main>
-    </>
+    </div>
   );
 }
+
 export default Layout;
