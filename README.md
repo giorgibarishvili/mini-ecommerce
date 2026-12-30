@@ -8,7 +8,7 @@ A small full-stack shop where users can browse products, manage a cart, place or
 - **Backend:** Node.js, Express, TypeScript
 - **Database:** PostgreSQL, plain SQL
 - **Tests:** Vitest
-- **Other:** Docker, GitHub Actions
+- **Other:** Docker
 
 ## Run with Docker
 
