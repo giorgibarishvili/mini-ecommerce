@@ -1,11 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
-import getProducts from "../api/products";
 import ProductCard from "../components/ProductCard";
+import useProducts from "../hooks/useProducts";
 function CatalogPage() {
-  const { data, isPending, error } = useQuery({
-    queryKey: ["products"],
-    queryFn: getProducts,
-  });
+  const { data, isPending, error } = useProducts();
 
   if (isPending) return <p>Loading products...</p>;
   if (error) return <p>Coult not load products: {error.message}</p>;
